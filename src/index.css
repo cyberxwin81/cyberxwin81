@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* primitive: CyberX dark + acid lime */
+    --bg-0: 200 30% 3.5%;
+    --bg-1: 200 24% 6%;
+    --bg-2: 200 18% 9%;
+    --line: 190 14% 16%;
+    --line-strong: 190 16% 24%;
+    --neon: 358 100% 55%;
+    --neon-dim: 358 90% 45%;
+    --ink: 90 12% 94%;
+    --ink-dim: 195 8% 62%;
+    --cyan: 187 92% 50%;
+    --amber: 38 100% 55%;
+
+    --background: var(--bg-0);
+    --foreground: var(--ink);
+    --card: var(--bg-1);
+    --card-foreground: var(--ink);
+    --popover: var(--bg-1);
+    --popover-foreground: var(--ink);
+    --primary: var(--neon);
+    --primary-foreground: 200 40% 6%;
+    --secondary: var(--bg-2);
+    --secondary-foreground: var(--ink);
+    --muted: var(--bg-2);
+    --muted-foreground: var(--ink-dim);
+    --accent: var(--bg-2);
+    --accent-foreground: var(--neon);
+    --destructive: 4 84% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --border: var(--line);
+    --input: var(--line-strong);
+    --ring: var(--neon);
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    /* фон как на сайте колеса: зимнее изображение + тёмно-синие градиенты */
+    background-image:
+      radial-gradient(ellipse 90% 70% at 50% 42%, #04070e4d, #04070e9e 70%, #04070ed9),
+      linear-gradient(#04070e40, #04070e40),
+      url('/assets/bg-winter.jpg'),
+      radial-gradient(ellipse 120% 80% at 50% 0%, #101b30, #080d18 55%, #05080f);
+    background-size: auto, auto, cover, auto;
+    background-position: center, center, center, top;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: hsl(var(--neon));
+    color: hsl(200 40% 6%);
+  }
+
+  .font-display {
+    font-family: 'Russo One', 'Manrope', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* скошенный угол — сигнатура карточек */
+  .clip-corner {
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  }
+  .clip-corner-sm {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .clip-tag {
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 24px hsl(var(--neon) / 0.45);
+  }
+
+  .card-neon {
+    transition: transform 0.2s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  .card-neon:hover,
+  .card-neon:focus-visible {
+    border-color: hsl(var(--neon) / 0.6);
+    box-shadow: 0 0 0 1px hsl(var(--neon) / 0.35), 0 0 28px hsl(var(--neon) / 0.12);
+    transform: translateY(-2px);
+  }
+
+  /* снег и гирлянда — в стиле сайта колеса CyberX */
+  .cx-snow {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+  }
+  .cx-bulb {
+    animation: cx-bulb-glow 1.6s ease-in-out infinite;
+  }
+
+  @keyframes cx-bulb-glow {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* фон карточек призов: градиент + диагональный паттерн под прозрачным PNG */
+  .prize-bg {
+    background:
+      radial-gradient(ellipse 90% 65% at 50% 105%, hsl(var(--neon) / 0.3), transparent 62%),
+      radial-gradient(ellipse 70% 50% at 50% -5%, hsl(var(--cyan) / 0.12), transparent 60%),
+      repeating-linear-gradient(
+        45deg,
+        hsl(var(--neon) / 0.09) 0 2px,
+        transparent 2px 16px
+      ),
+      linear-gradient(165deg, hsl(200 24% 14%), hsl(200 32% 6%));
+  }
+
+  /* сканлайн-подложка для hero */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      hsl(var(--bg-0) / 0.18) 3px 4px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cx-bulb {
+    animation: none;
+  }
+}

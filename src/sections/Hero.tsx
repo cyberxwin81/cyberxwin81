@@ -1,0 +1,72 @@
+import { Snowflake, Flag, MapPin, Coins } from 'lucide-react'
+import { fmt, useWheelBonuses } from '@/hooks/useWheelBonuses'
+
+const FUND_BASE = 40000 + 7150 // призовые + колесо фортуны 1 сезона (Киберлистопад)
+
+const stats = [
+  { icon: Snowflake, value: 'Сезон 2', label: 'Киберзима идёт сейчас' },
+  { icon: Flag, value: '28.02.2027', label: 'финал действующего сезона' },
+  { icon: MapPin, value: 'Красный пр. 81', label: 'адрес клуба' },
+]
+
+export default function Hero() {
+  const { total } = useWheelBonuses()
+  const fund = FUND_BASE + (total ?? 0)
+
+  return (
+    <section id="top" className="scanlines relative overflow-hidden border-b border-border/70">
+      <div className="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pb-24 sm:pt-24">
+        <p className="clip-tag inline-block bg-primary/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.25em] text-primary">
+          CyberX Community · Сезонная активность
+        </p>
+        <h1 className="font-display mt-6 max-w-3xl text-4xl leading-[1.05] tracking-wide sm:text-6xl">
+          КОНКУРСЫ
+          <br />
+          КЛУБА <span className="text-glow text-primary">CYBERX</span>
+        </h1>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Сезонные конкурсы компьютерного клуба CyberX: крути колесо фортуны,
+          выполняй задания, копи рейтинг и занимай призовые места.
+          Действующий сезон — прямо сейчас, прошедшие — в архиве.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#current"
+            className="clip-corner-sm inline-flex min-h-11 items-center gap-2 bg-primary px-7 text-sm font-extrabold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]"
+          >
+            <Snowflake className="size-4" strokeWidth={2.6} />
+            Действующий сезон
+          </a>
+          <a
+            href="#past"
+            className="clip-corner-sm inline-flex min-h-11 items-center gap-2 border border-border px-7 text-sm font-bold uppercase tracking-widest text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            Прошедший сезон
+          </a>
+        </div>
+
+        <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border lg:grid-cols-4">
+          {stats.map(({ icon: Icon, value, label }) => (
+            <div key={label} className="bg-card px-5 py-5">
+              <Icon className="size-5 text-primary" strokeWidth={2.2} />
+              <dd className="font-display mt-3 text-2xl text-foreground sm:text-3xl">{value}</dd>
+              <dt className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                {label}
+              </dt>
+            </div>
+          ))}
+          {/* Общий призовой фонд всех сезонов — живые бонусы колеса подтягиваются сами */}
+          <div className="bg-card px-5 py-5">
+            <Coins className="size-5 text-primary" strokeWidth={2.2} />
+            <dd className="font-display mt-3 text-2xl text-primary sm:text-3xl">
+              {total !== null ? `${fmt(fund)} ₽` : '···'}
+            </dd>
+            <dt className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              общий призовой фонд всех сезонов
+            </dt>
+          </div>
+        </dl>
+      </div>
+    </section>
+  )
+}
