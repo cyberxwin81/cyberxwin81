@@ -1,0 +1,1 @@
+<!doctype html><html><head><meta charset="UTF-8"><title>Колесо фортуны — GameZone</title><script>(function(){var base="/cyberx-wheel";var path=location.pathname.replace(base,"");var target=base+"/#"+(path==="/"?"":path)+location.search+location.hash.replace(/^#/,"");location.replace(target);})();</script></head><body></body></html>
