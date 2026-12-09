@@ -10,7 +10,7 @@ export default function Home() {
     <div className="relative min-h-dvh">
       <Snowfall />
       <Header />
-      <div className="h-[113px]" aria-hidden="true" />
+      <div className="h-[97px] sm:h-[113px]" aria-hidden="true" />
       <main>
         <Hero />
         <CurrentSeason />

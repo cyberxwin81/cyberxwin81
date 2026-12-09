@@ -15,7 +15,7 @@ export default function Hero() {
 
   return (
     <section id="top" className="scanlines relative overflow-hidden border-b border-border/70">
-      <div className="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 sm:pb-24 sm:pt-24">
+      <div className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pb-24 sm:pt-24">
         <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8">
           <div>
             <p className="clip-tag inline-block bg-primary/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.25em] text-primary">

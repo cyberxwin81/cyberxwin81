@@ -14,7 +14,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-border/70 bg-background">
-      <div className="relative pt-12">
+      <div className="relative pt-8 sm:pt-12">
         <Garland />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a

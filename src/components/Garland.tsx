@@ -18,7 +18,7 @@ export default function Garland() {
       viewBox="0 0 1200 42"
       preserveAspectRatio="none"
       style={{ overflow: 'visible' }}
-      className="pointer-events-none absolute inset-x-0 top-0 z-50 h-[42px] w-full"
+      className="pointer-events-none absolute inset-x-0 top-0 z-50 h-[30px] w-full sm:h-[42px]"
       aria-hidden="true"
     >
       <path
@@ -28,7 +28,8 @@ export default function Garland() {
         strokeWidth="1.5"
       />
       {bulbs.map((p, i) => (
-        <g key={i}>
+        // На мобильных прячем каждую вторую лампочку — гирлянда легче
+        <g key={i} className={i % 2 === 1 ? 'hidden sm:block' : undefined}>
           <line x1={p.x} y1={p.y} x2={p.x} y2={p.y + 5} stroke="#334155" strokeWidth="1.5" />
           <circle cx={p.x} cy={p.y + 8.5} r="8" fill={p.color} opacity="0.18" />
           <circle
