@@ -18,7 +18,7 @@ export default function Hero() {
       <div className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pb-24 sm:pt-24">
         <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8">
           <div>
-            <p className="clip-tag inline-block bg-primary/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.25em] text-primary">
+            <p className="clip-tag hidden bg-primary/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.25em] text-primary sm:inline-block">
               CyberX Community · Сезонная активность
             </p>
             <h1 className="font-display mt-6 text-4xl leading-[1.05] tracking-wide sm:text-5xl xl:text-6xl">
