@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-export const WHEEL_DB_URL = 'https://sorokin1969s-hash.github.io/cyberx-wheel/data/db.json'
-export const RATING_URL = 'https://sorokin1969s-hash.github.io/cyberx-wheel/#/rating'
+export const WHEEL_DB_URL = 'https://sorokin1969s-hash.github.io/cyberxseason2/data/db.json'
+export const RATING_URL = 'https://sorokin1969s-hash.github.io/cyberxseason2/#/rating'
 const REFRESH_MS = 20000
 
 interface DbSpin {
