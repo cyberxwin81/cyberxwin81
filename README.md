@@ -6,8 +6,8 @@
 ## Где что лежит
 
 - Ветка **`source`** этого репозитория — исходники (Vite + React + Tailwind).
-- Ветка **`main`** — собранный сайт для GitHub Pages: https://sorokin1969s-hash.github.io/cyberx-contests/
-- Сайт колеса/рейтинга (отдельный репозиторий): https://github.com/sorokin1969s-hash/cyberx-wheel
+- Ветка **`main`** — собранный сайт для GitHub Pages: https://cyberxwin81.github.io/
+- Сайт колеса/рейтинга (отдельный репозиторий): https://github.com/cyberxwin81/cyberxseason2
   (там только сборка; фикс шапки 08.12.2026 применён прямо в бандл `assets/index-FkR3mW7v.js`)
 
 ## Разработка
@@ -26,7 +26,7 @@ GitHub Pages отдаёт ветку `main` (корень репозитория
 npm run build
 cd dist
 git init -q && git checkout -q -b main   # при повторной публикации репозиторий уже есть — просто add/commit/push
-git remote add origin https://github.com/sorokin1969s-hash/cyberx-contests.git
+git remote add origin https://github.com/cyberxwin81/cyberxwin81.git
 git add -A
 git commit -m "deploy"
 git push -f origin main
@@ -38,7 +38,7 @@ git push -f origin main
 ## Живые данные
 
 - Призовой фонд в шапке и плашка «Колесо фортуны» в разделе Киберзимы берут сумму
-  бонусов из `https://sorokin1969s-hash.github.io/cyberx-wheel/data/db.json`
+  бонусов из `https://cyberxwin81.github.io/cyberxseason2/data/db.json`
   (сумма спинов с `prizeKind === 'points'`), обновление каждые 20 секунд —
   см. `src/hooks/useWheelBonuses.ts`.
 - База фонда: 40 000 ₽ призовые + 7 150 ₽ колесо 1 сезона (`FUND_BASE` в `src/sections/Hero.tsx`).
