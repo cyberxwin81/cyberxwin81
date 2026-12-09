@@ -7,11 +7,14 @@ const REFRESH_MS = 20000
 interface DbSpin {
   prizeKind?: string
   points?: number
+  money?: number
 }
 
-/** Живая сумма бонусов из колеса фортуны: обновляется каждые 20 секунд, ошибки не роняют интерфейс */
+/** Живые счётчики из колеса фортуны: бонусы, энергетики, деньги на баланс. Обновляется каждые 20 секунд */
 export function useWheelBonuses() {
   const [total, setTotal] = useState<number | null>(null)
+  const [energy, setEnergy] = useState<number | null>(null)
+  const [money, setMoney] = useState<number | null>(null)
   const [spins, setSpins] = useState<number | null>(null)
   const [loaded, setLoaded] = useState(false)
 
@@ -26,8 +29,15 @@ export function useWheelBonuses() {
         const db = (await res.json()) as { spins?: DbSpin[] }
         const list = Array.isArray(db?.spins) ? db.spins : []
         const sum = list.reduce((acc, s) => acc + (s.prizeKind === 'points' ? Number(s.points) || 0 : 0), 0)
+        const energyCount = list.filter((s) => s.prizeKind === 'item').length
+        const moneySum = list.reduce(
+          (acc, s) => acc + (s.prizeKind === 'money' ? Number(s.money) || 0 : 0),
+          0,
+        )
         if (alive) {
           setTotal(sum)
+          setEnergy(energyCount)
+          setMoney(moneySum)
           setSpins(list.length)
           setLoaded(true)
         }
@@ -45,7 +55,7 @@ export function useWheelBonuses() {
     }
   }, [])
 
-  return { total, spins, loaded }
+  return { total, energy, money, spins, loaded }
 }
 
 export const fmt = (n: number) => n.toLocaleString('ru-RU')

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { MapPin, Star, Check, Gift, ImageOff, Coins, ArrowUpRight } from 'lucide-react'
+import { MapPin, Star, Check, Gift, ImageOff, Coins, ArrowUpRight, Zap } from 'lucide-react'
 import { currentSeason } from '@/data/seasons'
 import { RATING_URL, fmt, useWheelBonuses } from '@/hooks/useWheelBonuses'
 
@@ -28,11 +28,38 @@ function useCountdown(target: string) {
 const pad = (n: number) => String(n).padStart(2, '0')
 
 // Заглушки призов — фото и названия добавятся позже, размеры как в прошедшем сезоне
-const prizePlaceholders = ['Чемпион · 1 место', '2 место', '3 место', '4–6 место']
+const prizePlaceholders: {
+  place: string
+  name?: string
+  sub?: string
+  img?: string
+  h?: string
+  dark?: boolean
+}[] = [
+  { place: 'Чемпион · 1 место', name: 'Секретный приз', img: 'assets/prize-secret.webp' },
+  {
+    place: '2 место',
+    name: 'Red Square Alumix 68 Yotei g3ms Magnetite Ice',
+    img: 'assets/prize-keyboard.webp',
+    h: 'h-[70%]',
+  },
+  {
+    place: '3 место',
+    name: 'Коврик SteelSeries QCK+',
+    sub: 'как у Donk',
+    img: 'assets/prize-pad.webp',
+  },
+  {
+    place: '4–6 место',
+    name: 'Сертификат на 2000 ₽',
+    img: 'assets/prize-cert.webp',
+    dark: true,
+  },
+]
 
 export default function CurrentSeason() {
   const left = useCountdown(currentSeason.finalDate!)
-  const { total } = useWheelBonuses()
+  const { total, energy, money } = useWheelBonuses()
 
   return (
     <section id="current" className="scroll-mt-[130px] border-b border-border/70">
@@ -110,32 +137,56 @@ export default function CurrentSeason() {
             ПРИЗЫ <span className="text-primary">СЕЗОНА</span>
           </h3>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {prizePlaceholders.map((place) => (
+            {prizePlaceholders.map(({ place, name, sub, img, h, dark }) => (
               <div key={place} className="card-neon clip-corner border border-border bg-card">
-                <div className="prize-bg relative flex aspect-[4/3] items-center justify-center overflow-hidden">
-                  <ImageOff className="size-10 text-muted-foreground/40" />
+                <div
+                  className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden ${img && !dark ? 'secret-prize' : 'prize-bg'}`}
+                >
+                  {img ? (
+                    <img
+                      src={img}
+                      alt={name}
+                      className={`${dark ? 'cert-img' : 'secret-prize-img'} ${h ?? 'h-[86%]'} w-auto object-contain`}
+                    />
+                  ) : (
+                    <ImageOff className="size-10 text-muted-foreground/40" />
+                  )}
                   <span className="clip-tag absolute left-3 top-3 bg-primary px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-primary-foreground">
                     {place}
                   </span>
                 </div>
                 <div className="p-4 text-center">
-                  <p className="text-sm font-bold leading-snug text-muted-foreground">
-                    Приз появится позже
+                  <p
+                    className={`text-sm font-bold leading-snug ${name ? 'text-foreground' : 'text-muted-foreground'}`}
+                  >
+                    {name ?? 'Приз появится позже'}
                   </p>
+                  {sub && (
+                    <p className="mt-0.5 text-xs font-semibold uppercase tracking-widest text-primary">
+                      {sub}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
-            {/* Широкая заглушка под приз спонсора */}
+            {/* Приз спонсора — 7–10 место */}
             <div className="card-neon clip-corner border border-border bg-card sm:col-span-2">
-              <div className="prize-bg relative flex aspect-[8/3] items-center justify-center overflow-hidden">
-                <ImageOff className="size-10 text-muted-foreground/40" />
+              <div className="secret-prize relative flex aspect-[8/3] items-center justify-center overflow-hidden">
+                <img
+                  src="assets/prize-flash.webp"
+                  alt="12 банок энергетика Flash"
+                  className="secret-prize-img h-[88%] w-auto object-contain"
+                />
                 <span className="clip-tag absolute left-3 top-3 bg-primary px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-primary-foreground">
                   7–10 место
                 </span>
               </div>
               <div className="p-4 text-center">
-                <p className="text-sm font-bold leading-snug text-muted-foreground">
-                  Приз появится позже
+                <p className="text-sm font-bold leading-snug text-foreground">
+                  12 банок энергетика Flash
+                </p>
+                <p className="mt-0.5 text-xs font-semibold uppercase tracking-widest text-primary">
+                  Спонсор FLASH
                 </p>
               </div>
             </div>
@@ -150,6 +201,18 @@ export default function CurrentSeason() {
                   <span className="text-primary">{total !== null ? fmt(total) : '···'}</span> БОНУСОВ
                 </span>
               </p>
+              <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">
+                  <Zap className="size-4 text-primary" strokeWidth={2.4} />
+                  энергетиков выиграно:{' '}
+                  <b className="text-foreground">{energy !== null ? energy : '···'}</b>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Coins className="size-4 text-primary" strokeWidth={2.4} />
+                  на баланс выиграно:{' '}
+                  <b className="text-foreground">{money !== null ? `${fmt(money)} ₽` : '···'}</b>
+                </span>
+              </div>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 выиграно участниками в колесе фортуны · данные обновляются каждые 20 секунд
               </p>
