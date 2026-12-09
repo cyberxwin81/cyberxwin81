@@ -26,15 +26,6 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a
-                  href="tel:88004441302"
-                  className="flex items-center gap-2.5 font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  <Phone className="size-4 shrink-0 text-primary" />
-                  8 (800) 444-13-02
-                </a>
-              </li>
-              <li>
-                <a
                   href="tel:+79939551892"
                   className="flex items-center gap-2.5 font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
