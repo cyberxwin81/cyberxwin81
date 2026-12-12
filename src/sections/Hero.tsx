@@ -31,17 +31,17 @@ export default function Hero() {
               выполняй задания, копи рейтинг и занимай призовые места.
               Действующий сезон — прямо сейчас, прошедшие — в архиве.
             </p>
-            <div className="mt-8 flex items-center gap-4">
+            <div className="mt-8 flex items-center gap-3 sm:gap-4">
           <a
             href="#current"
-            className="clip-corner-sm inline-flex min-h-11 items-center gap-2 bg-primary px-7 text-sm font-extrabold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]"
+            className="clip-corner-sm inline-flex min-h-10 items-center gap-2 whitespace-nowrap bg-primary px-4 text-xs font-extrabold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] sm:min-h-11 sm:px-7 sm:text-sm"
           >
             <Snowflake className="size-4" strokeWidth={2.6} />
             Действующий сезон
           </a>
           <a
             href="#past"
-            className="clip-corner-sm inline-flex min-h-11 items-center gap-2 border border-border px-7 text-sm font-bold uppercase tracking-widest text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="clip-corner-sm inline-flex min-h-10 items-center gap-2 whitespace-nowrap border border-border px-4 text-xs font-bold uppercase tracking-widest text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-11 sm:px-7 sm:text-sm"
           >
             Прошедший сезон
           </a>
@@ -52,7 +52,7 @@ export default function Hero() {
             <img
               src="assets/team.webp"
               alt="Команда CyberX Community"
-              className="hero-photo relative z-10 mx-auto w-full max-w-xl scale-[1.04] lg:max-w-none lg:scale-[1.1]"
+              className="hero-photo relative z-10 mx-auto w-full max-w-xl lg:max-w-none lg:scale-[1.1]"
             />
             <p className="clip-tag absolute bottom-6 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap bg-primary px-6 py-2 text-xs font-extrabold uppercase tracking-[0.3em] text-primary-foreground shadow-[0_0_28px_hsl(var(--neon)/0.5)]">
               Команда CyberX
