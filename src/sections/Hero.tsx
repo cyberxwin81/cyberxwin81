@@ -31,17 +31,17 @@ export default function Hero() {
               выполняй задания, копи рейтинг и занимай призовые места.
               Действующий сезон — прямо сейчас, прошедшие — в архиве.
             </p>
-            <div className="mt-8 flex items-center gap-3 sm:gap-4">
+            <div className="mt-8 flex items-center gap-2 sm:gap-4">
           <a
             href="#current"
-            className="clip-corner-sm inline-flex min-h-10 items-center gap-2 whitespace-nowrap bg-primary px-4 text-xs font-extrabold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] sm:min-h-11 sm:px-7 sm:text-sm"
+            className="clip-corner-sm inline-flex min-h-10 items-center gap-2 whitespace-nowrap bg-primary px-3 text-[10px] font-extrabold uppercase tracking-wider text-primary-foreground transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] sm:min-h-11 sm:px-7 sm:text-sm sm:tracking-widest"
           >
             <Snowflake className="size-4" strokeWidth={2.6} />
             Действующий сезон
           </a>
           <a
             href="#past"
-            className="clip-corner-sm inline-flex min-h-10 items-center gap-2 whitespace-nowrap border border-border px-4 text-xs font-bold uppercase tracking-widest text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-11 sm:px-7 sm:text-sm"
+            className="clip-corner-sm inline-flex min-h-10 items-center gap-2 whitespace-nowrap border border-border px-3 text-[10px] font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:min-h-11 sm:px-7 sm:text-sm sm:tracking-widest"
           >
             Прошедший сезон
           </a>
