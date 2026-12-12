@@ -6,7 +6,7 @@ const FUND_BASE = 40000 + 7150 // призовые + колесо фортуны
 const stats = [
   { icon: Snowflake, value: 'Сезон 2', label: 'Киберзима идёт сейчас' },
   { icon: Flag, value: '28.02.2027', label: 'финал действующего сезона' },
-  { icon: MapPin, value: 'Красный пр. 81', label: 'адрес клуба' },
+  { icon: MapPin, value: 'Красный проспект 81', label: 'адрес клуба' },
 ]
 
 export default function Hero() {
@@ -31,7 +31,7 @@ export default function Hero() {
               выполняй задания, копи рейтинг и занимай призовые места.
               Действующий сезон — прямо сейчас, прошедшие — в архиве.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex items-center gap-4">
           <a
             href="#current"
             className="clip-corner-sm inline-flex min-h-11 items-center gap-2 bg-primary px-7 text-sm font-extrabold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]"

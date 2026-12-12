@@ -6,6 +6,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
+            <div className="flex items-center gap-3">
             <img
               src="assets/logo-header.png"
               alt="CyberX Community"
@@ -13,6 +14,10 @@ export default function Footer() {
               width={526}
               height={127}
             />
+            <span className="inline-flex items-center bg-red-600 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.25em] text-white shadow-[0_0_16px_hsl(var(--neon)/0.5)]">
+              Красный
+            </span>
+            </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Конкурсы компьютерного клуба CyberX.
               Играй, побеждай, забирай призовые.
@@ -64,7 +69,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 CyberX. Сезонные активности проходят на территории клуба. · сборка 08.12 20:10</p>
+          <p>© 2026 CyberX. Сезонные активности проходят на территории клуба. · сборка 12.12 14:20</p>
           <p>Сезон 2: Киберзима · Финал — 28 февраля 2027</p>
         </div>
       </div>
