@@ -34,6 +34,9 @@ export default function Header() {
             width={526}
             height={127}
           />
+          <span className="ml-3 inline-flex items-center bg-red-600 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.25em] text-white shadow-[0_0_16px_hsl(var(--neon)/0.5)] sm:px-3 sm:py-1.5 sm:text-xs">
+            Красный
+          </span>
         </a>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Основная навигация">
