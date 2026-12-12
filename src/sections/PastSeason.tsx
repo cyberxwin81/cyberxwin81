@@ -222,9 +222,6 @@ export default function PastSeason() {
               playsInline
               className="aspect-video w-full bg-black"
             />
-            <p className="p-3 text-center text-xs font-bold uppercase tracking-widest text-muted-foreground">
-              Season 1: Киберлистопад — видео с награждения
-            </p>
           </div>
         </div>
       )}
